@@ -48,8 +48,6 @@ class Program {
 		var server = new JsonRpcServer<YourActionHandler>();
 		var client = JsonRpcClient<YourActionHandler>.CreateClient("localhost");
 		server.OnStart += async (sender, e) => {
-			Task.Run(() => client.Connect());
-
 			// Calls the server action and can not receive a response.
 			client.Actions.YourActions.NotifyServer(true);
 
@@ -57,7 +55,8 @@ class Program {
 			var new_number = await client.Actions.YourActions.ServerIncrement(5);
 		};
 
-		Task.Run(() => server.Start());
+		server.Start();
+		client.Connect();
 
 		Console.ReadLine();
 	}
